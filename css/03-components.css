@@ -1,0 +1,52 @@
+/* ================= v1.4 : médias dans le chat, recadrage, bouton paramètres ================= */
+.sset{padding:0 12px 12px}
+.sset .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px}
+#dl,#gk{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);outline:none}
+#dl:focus,#gk:focus{border-color:var(--accent)}
+.b.mediab{padding:6px;max-width:min(360px,78%)}
+.mwrap{position:relative;border-radius:calc(var(--rb) - 4px);overflow:hidden;line-height:0;background:#000}
+.mimg,.mv{display:block;max-width:340px;max-height:320px;width:auto;height:auto;cursor:zoom-in}
+.mv{cursor:default;min-width:220px}
+.mdl{position:absolute;top:8px;right:8px;width:32px;height:32px;border:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:.9;transition:opacity .15s,background .15s}
+.mwrap:hover .mdl{opacity:1}
+.mdl:hover{background:var(--accent)}
+.mediab .ts{display:block;float:none;margin:6px 4px 0;opacity:.7;max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgone{display:flex;align-items:center;gap:10px;padding:14px 16px;color:var(--muted);line-height:1.4;max-width:300px}
+.m.me .mgone{color:rgba(255,255,255,.85)}
+.overlay.lb{z-index:130;cursor:zoom-out;background:rgba(0,0,0,.84)}
+.overlay.lb img{max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:var(--shadow)}
+.overlay.crop{z-index:120}
+.cview{position:relative;margin:0 auto;border-radius:12px;overflow:hidden;background:#000;cursor:grab;touch-action:none}
+.cview:active{cursor:grabbing}
+.cview canvas{display:block}
+.cview .cmask{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cview.round .cmask{border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.65)}
+.lbdl{position:fixed;right:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:10px 16px;border:none;border-radius:12px;cursor:pointer;color:#fff;font-weight:600;background:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.lbdl:hover{filter:brightness(1.12)}
+kbd{font-family:Consolas,monospace;font-size:.82em;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+/* ===== v1.5 : audio, menu contextuel, réactions, anti-spam ===== */
+.ap{display:flex;align-items:center;gap:10px;min-width:270px;padding:6px 8px 2px}
+.ap-play{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;display:grid;place-items:center;font-size:14px;color:#fff;background:var(--accent)}
+.m.me .ap-play{background:rgba(255,255,255,.24)}
+.ap-play:hover{filter:brightness(1.15)}
+.ap-mid{flex:1;min-width:0}
+.ap-wave{display:block;width:100%;height:36px;cursor:pointer}
+.ap-t{display:flex;justify-content:space-between;font-size:.75em;opacity:.7;margin-top:2px}
+.ap-dl{border:none;background:none;color:inherit;opacity:.7;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
+.ap-dl:hover{opacity:1;background:rgba(128,128,128,.25)}
+.cmenu{position:fixed;z-index:300;min-width:200px;max-width:300px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);animation:pop .12s}
+body.glass .cmenu{backdrop-filter:blur(var(--gb)) saturate(1.7);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.cmenu .ci{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.cmenu .ci:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.cmenu .ci.danger{color:#ef4444}
+.cmenu .ci.danger:hover{background:rgba(239,68,68,.15)}
+.csep{display:block;height:1px;background:var(--line);margin:5px 4px}
+.crx{display:flex;gap:2px;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.crx button{flex:1;border:none;background:none;font-size:20px;padding:4px 0;border-radius:9px;cursor:pointer}
+.crx button:hover{background:var(--panel2);transform:scale(1.18)}
+.rx{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.rxc{font-size:.85em;padding:2px 8px;border-radius:12px;cursor:pointer;background:rgba(128,128,128,.22);border:1px solid transparent}
+.rxc.me{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.rxc:hover{filter:brightness(1.2)}
+.send.lock{opacity:.4}
+

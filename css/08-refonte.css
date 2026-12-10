@@ -1,0 +1,190 @@
+/* Refonte : plat, aéré, sans dégradés. Les couleurs viennent toujours du thème choisi.
+   Rangement : 1 base · 2 code masqué · 3 carte de profil · 4 fenêtre du profil (catégories + aperçu)
+               5 pages de modification · 6 adaptation à la taille de l'app */
+
+/* ===== 1. Base ===== */
+:root{--r:12px;--rb:14px}
+.btn,.btn.primary,.act{border-radius:9px;box-shadow:none}
+.btn{background:var(--panel2)}
+.btn:hover,.act:hover{transform:none;box-shadow:none}
+.btn.primary,.btn.primary:hover{background:var(--accent)}
+.act{background:var(--panel2);border-color:var(--line)}
+.act:hover{background:var(--accent)}
+.m.me .b{background:var(--accent)}
+.cmp textarea{border-radius:12px}
+.cmp .ico,.cmp .ico.send{border-radius:12px;box-shadow:none}
+.ct{border-radius:9px}
+.ctchips{gap:2px}
+.ctchips button{border:0;border-radius:7px}
+.ctchips button.on{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--text)}
+#me,#me:hover{transform:none;box-shadow:none;border-radius:var(--r)}
+/* flou limité : moins de charge graphique */
+.overlay{backdrop-filter:none}
+.modal{border-radius:16px}
+.grp{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0 6px;margin-bottom:18px}
+.grp>h4{color:var(--text);font-size:.95em;text-transform:none;letter-spacing:0}
+.fld>label{text-transform:none;letter-spacing:0}
+.snav button span{display:grid;place-items:center}
+
+/* ===== 2. Code masqué ===== */
+.rbcode{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 3px;vertical-align:middle}
+.rbcode button{border:0;background:none;cursor:pointer;border-radius:6px;padding:3px 8px;color:var(--muted)}
+.rbc-v{font-family:Consolas,monospace;font-weight:700;letter-spacing:.12em;min-width:13ch}
+.rbcode button:hover,.rbc-eye.on{color:var(--accent)}
+.rbc-eye{display:grid;place-items:center}
+.mefoot .rbc-v{font-size:.8em}
+.rbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:.9em}
+
+/* ===== 3. Carte de profil (façon Discord) ===== */
+.pc{border:0;border-radius:12px;background-color:var(--panel2)}
+.pc-ban,.pc-lay-compact .pc-ban{height:106px}
+.pc-lay-wide .pc-ban{height:150px}
+.pc-ban::after{display:none}
+.pc-st{display:none}
+.pc-av{top:62px;left:16px}
+.pc-lay-wide .pc-av{top:106px}
+.pc-lay-compact .pc-av{top:62px;transform:none}
+.pc-av .av,.mebody .av{border:6px solid var(--panel);box-shadow:none}
+.mebody .av{border-width:4px}
+.pc-av .dot{width:24px;height:24px;border:5px solid var(--panel);right:-2px;bottom:-2px}
+.pc-body,.pc-lay-compact .pc-body,.pc-lay-wide .pc-body{margin:56px 10px 10px;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--panel) 92%,transparent)}
+.pc-name{font-size:1.3em;font-weight:700}
+.pc-body .pc-name{line-height:1.2}
+.pc-body .utag{margin-top:6px}
+.pc-tag{margin:2px 8px 0 0;padding:0;background:none;color:var(--text);font-weight:400}
+.pc-body>.pc-tag{display:block;width:fit-content}
+.pc-pron{margin-left:0}
+.pc-bds{margin-top:10px;padding:6px;border-radius:4px;background:var(--panel2);width:fit-content;max-width:100%}
+.pc-bds span{width:auto;height:auto;font-size:.8em;font-weight:600;padding:3px 9px;border-radius:4px}
+.pc-about{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.pc-about h5{font-size:.75em;letter-spacing:0;color:var(--text)}
+/* statut personnalisé : bulle à côté de l'avatar */
+.pc-cs{position:absolute;top:116px;left:124px;right:12px;width:fit-content;max-width:calc(100% - 136px);margin:0!important;z-index:3;background:var(--panel2);border-radius:12px;padding:6px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.pc-lay-wide .pc-cs{top:160px}
+.pc-lay-center .pc-cs{position:static;margin:8px auto 0!important;max-width:100%}
+
+/* zones d'aperçu (menu et pages) : grande carte rectangulaire */
+.prof-side{display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:16px;background:var(--bg);border:0}
+.prof-side .pv-t{display:none}
+.prof-side .pc{flex:1 0 auto;display:flex;flex-direction:column;min-height:min(480px,62vh);margin:0;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.prof-side .pc-ban{height:130px;flex:none}
+.prof-side .pc-av,.prof-side .pc-lay-compact .pc-av{top:84px}
+.prof-side .pc-cs{top:140px}
+.prof-side .pc-body{flex:1;border-radius:4px;margin-top:62px}
+.prof-side .pc-lay-wide .pc-ban{height:170px}
+.prof-side .pc-lay-wide .pc-av{top:124px}
+.prof-side .pc-lay-wide .pc-cs{top:180px}
+
+/* ===== 4. Fenêtre du profil : catégories à gauche, aperçu en direct à droite ===== */
+.modal.profil{--pfm-nav:clamp(240px,26vw,340px);width:calc(100vw - 96px)!important;max-width:1020px!important;height:calc(100vh - 96px)!important;max-height:700px!important;overflow:hidden;display:flex;flex-direction:column;border-radius:14px}
+.modal.profil>.mb{flex:1;min-height:0;padding:0}
+.pfm{position:relative;display:grid;grid-template-columns:var(--pfm-nav) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;border-top:1px solid var(--line);margin-top:8px}
+.pfm-nav{display:flex;flex-direction:column;padding:20px 14px 16px;overflow-y:auto;border-right:1px solid var(--line)}
+.pfm-head{padding:0 8px 2px}
+.pfm-head h3{margin:0;font-size:1.3em}
+.pfm-head p{margin:4px 0 0;color:var(--muted);font-size:.88em;line-height:1.4}
+.pfm-sec{margin:18px 8px 6px;font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pfm-list{display:flex;flex-direction:column;gap:2px}
+.pfm-b{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);cursor:pointer;font:inherit;text-align:left;transition:background .15s,border-color .15s}
+.pfm-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent)}
+.pfm-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.pfm-tx b{font-weight:600}
+.pfm-tx em{font-style:normal;color:var(--muted);font-size:.82em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfm-b i{flex:none;font-style:normal;font-size:1.3em;color:var(--muted);transition:transform .15s,color .15s}
+.pfm-b:hover{background:var(--panel2);border-color:var(--line)}
+.pfm-b:hover i{transform:translateX(3px);color:var(--accent)}
+.pfm-b:focus-visible,.rbpg .btn:focus-visible,.rbpg-box .ico:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pfm-code{margin-top:auto;padding-top:6px}
+.pfm-pv{min-width:0;padding:20px 24px}
+.pfm-t{align-self:center;color:var(--muted);font-size:.85em;font-weight:600;letter-spacing:.02em;margin-bottom:12px}
+.pfm-t::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#3ba55d;vertical-align:middle}
+.pfm-pv #pv{width:100%;max-width:clamp(340px,36vw,480px);margin:0 auto;flex:none;display:flex;flex-direction:column}
+
+/* ===== 5. Pages de modification (fenêtre au-dessus de la liste) ===== */
+.rbpg{position:absolute;inset:0;z-index:30;display:grid;place-items:center}
+.rbpg[hidden],.rbp[hidden],.rbpg-dlg[hidden]{display:none}
+.rbpg-bd{position:absolute;inset:0;background:rgba(0,0,0,.6);animation:rbpg-fade .18s ease-out}
+.rbpg-box{position:relative;width:94%;max-width:940px;height:92%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;animation:rbpg-in .18s ease-out}
+.rbpg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.rbpg-ht{min-width:0}
+.rbpg-h h3{margin:0;font-size:1.2em}
+.rbpg-h p{margin:2px 0 0;color:var(--muted);font-size:.86em}
+.rbpg-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rbpg-ctl{--pg-zoom:1.1;zoom:var(--pg-zoom);overflow-y:auto;padding:20px 22px}
+/* plusieurs rubriques par page : titres visibles, séparées par un trait */
+.rbpg-ctl .grp{border:0;border-bottom:1px solid var(--line);margin:0 0 20px;padding:0 0 20px}
+.rbpg-ctl .rbp>:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.rbpg-ctl .grp>h4{margin:0 0 12px;font-size:1em}
+.rbpg-ctl .rbp>.grp:only-child>h4{display:none}
+.rbpg-ctl .btn{padding:9px 14px}
+.rbpg-ctl input:not([type=color]):not([type=checkbox]):not([type=range]),.rbpg-ctl select,.rbpg-ctl textarea{padding:10px 12px}
+.rbpg-ctl input[type=color]{width:46px!important;height:46px!important}
+.rbpg-pv{border-left:1px solid var(--line);padding:20px}
+.rbpg-pv #ppv{width:100%;max-width:none;flex:none}
+.rbpg-pv .pc{min-height:0}
+.rbpg-f{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 50%,transparent)}
+.rbpg-f span{margin-right:auto;color:var(--muted);font-size:.9em}
+.rbpg-f .btn:disabled{opacity:.5;cursor:default}
+.rbpg-dlg{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(0,0,0,.55);animation:rbpg-fade .18s ease-out}
+.rbpg-dc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:480px}
+.rbpg-dc h4{margin:0 0 6px}
+.rbpg-dc p{margin:0 0 16px;color:var(--muted)}
+.rbpg-dc div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.apv{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0}
+.apv-row{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:10px 14px;border-radius:10px;background:var(--panel2);color:var(--muted)}
+.apv-clip{width:100%;max-height:300px;overflow:hidden;border-radius:12px}
+.pfm-nav,.pfm-pv,.rbpg-ctl,.rbpg-pv{scrollbar-width:thin}
+@keyframes rbpg-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rbpg-fade{from{opacity:0}}
+
+/* ===== 6. Adaptation : tout suit la taille de la fenêtre de l'app ===== */
+/* la taille du texte du profil grandit et rétrécit avec la fenêtre ; les tailles en em suivent */
+.modal.profil{font-size:clamp(13px,.3vw + 10px,15px)}
+@media (min-width:1300px){.rbpg-ctl{--pg-zoom:1.08}}
+@media (max-width:1299px){.rbpg-ctl{--pg-zoom:1}}
+@media (max-width:980px){
+  .pfm-tx em,.pfm-cur{display:none}
+  .pfm-pv,.rbpg-pv{padding:14px}
+  .rbpg-ctl{padding:16px}
+}
+/* fenêtre étroite : une colonne qui défile, aperçu sous les catégories ; pages : aperçu au-dessus des réglages */
+@media (max-width:760px){
+  .modal.profil{width:100vw!important;height:100vh!important;max-height:none!important;border-radius:0}
+  .pfm{display:block;overflow-y:auto}
+  .pfm-nav{overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
+  .pfm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pfm-code{margin-top:0}
+  .pfm-pv{overflow:visible}
+  .pfm-pv #pv{max-width:100%}
+  .rbpg-box{width:100%;height:100%;border-radius:0;border:0}
+  .rbpg-b{display:flex;flex-direction:column}
+  .rbpg-ctl{flex:1;min-height:0}
+  .rbpg-pv{order:-1;flex:none;max-height:34%;border-left:0;border-bottom:1px solid var(--line)}
+  .rbpg-f{flex-wrap:wrap}
+  .rbpg-f span{flex:1 0 100%}
+  .rbpg-f .btn,.rbpg-dc div .btn{flex:1}
+}
+@media (max-width:440px){
+  .pfm-list{grid-template-columns:1fr}
+  .rbpg-h,.rbpg-f{padding:10px 12px}
+}
+@media (max-height:700px){
+  .pfm-nav{padding:12px 10px}
+  .pfm-sec{margin-top:12px}
+  .pfm-ic{width:34px;height:34px}
+  .pfm-pv,.rbpg-pv{padding:12px}
+  .prof-side .pc{min-height:0}
+  .rbpg-ctl{--pg-zoom:1;padding:14px 16px}
+  .rbpg-h,.rbpg-f{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rbpg-box,.rbpg-bd,.rbpg-dlg{animation:none}
+  .pfm-b,.pfm-b i{transition:none}
+}
+
+/* ===== 7. Effets : une page par rubrique ===== */
+.pfm-cur{flex:none;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:.74em;font-weight:600;background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--text)}
+.pfm-cur[hidden]{display:none}
+.fxbox{margin-bottom:12px}
+.apv-ct{width:100%;max-width:340px}
+.apv-off{opacity:.6}

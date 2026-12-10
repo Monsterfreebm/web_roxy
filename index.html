@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Roxy Better</title>
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-look.css">
+<link rel="stylesheet" href="css/03-components.css">
+<link rel="stylesheet" href="css/04-effects.css">
+<link rel="stylesheet" href="css/05-layout.css">
+<link rel="stylesheet" href="css/06-features.css">
+<link rel="stylesheet" href="css/07-polish.css">
+<link rel="stylesheet" href="css/08-refonte.css">
+<link rel="stylesheet" href="css/09-effets-plus.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/10-mobile.css">
+</head>
+<body>
+<div id="appbg"></div>
+<div id="app">
+  <aside id="side">
+    <div class="drag"></div>
+    <div class="sbtop"><button id="sbHide" class="ico" title="Masquer / ancrer la liste d’amis (Ctrl + B)"><svg class="i-hide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><svg class="i-pin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg></button><span class="sbt">Discussions</span><button id="meTog" class="ico" title="Réduire / agrandir mon profil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
+    <div id="me"></div>
+    <div class="sbox"><input id="search" placeholder="Rechercher un contact…" autocomplete="off"></div>
+    <div class="ctchips" id="ctChips"><button data-f="all" class="on">Tous</button><button data-f="on">En ligne</button><button data-f="unread">Non lus</button><button data-f="group">Groupes</button></div>
+    <div id="contacts"></div>
+    <div class="sfoot"><button id="addBtn" class="btn primary">＋ Contact</button><button id="grpBtn" class="btn">Nouveau groupe</button></div>
+    <div class="sset"><button id="sSet" class="btn" title="Paramètres"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Paramètres</button><button id="sRec" class="btn" title="Se reconnecter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="winbar">
+  <button id="wMin" title="Réduire"></button>
+  <button id="wMax" title="Agrandir"></button>
+  <button id="wClose" class="cls" title="Fermer"></button>
+</div>
+<div id="toasts"></div>
+<script src="ice.js"></script>
+<script src="js/00-native-compat.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script>
+(async () => {
+  const L = ["js/01-constants.js","js/02-themes.js","js/03-utils.js","js/04-crypto.js","js/05-state.js","js/06-appearance.js","js/07-profile-effects.js","js/08-sidebar.js","js/09-chat.js","js/10-transfer.js","js/11-network.js","js/12-dragdrop-images.js","js/13-modal.js","js/14-message-actions.js","js/15-system-media.js","js/16-settings.js","js/17-emoji-gif.js","js/18-titlebar-themes-update.js","js/19-settings-helpers.js","js/20-sounds.js","js/21-conversation-prefs.js","js/22-layout.js","js/23-profile-extra.js","js/24-rich-messages.js","js/25-mouse-fx.js","js/26-transitions.js","js/27-settings-tabs.js","js/28-outbox.js","js/29-link-embeds.js","js/30-chat-scroll.js","js/31-mini-player.js","js/32-drawer-reconnect.js","js/33-extras.js","js/34-apple-emoji.js","js/35-account.js","js/36-games.js","js/99-init.js"];
+  try {
+    await window.nativeReady;
+    for (const s of L) await new Promise((ok, ko) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = () => ko(new Error('script introuvable : ' + s)); document.body.append(e); });
+  } catch (e) { document.body.textContent = 'Erreur de démarrage : ' + (e && e.message); return; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

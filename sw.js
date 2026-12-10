@@ -1,0 +1,9 @@
+const V = 'roxy-1796890833597';
+const ASSETS = ["./","./css/01-base.css","./css/02-look.css","./css/03-components.css","./css/04-effects.css","./css/05-layout.css","./css/06-features.css","./css/07-polish.css","./css/08-refonte.css","./css/09-effets-plus.css","./css/10-mobile.css","./ice.js","./icon-192.png","./icon-512.png","./index.html","./js/00-native-compat.js","./js/01-constants.js","./js/02-themes.js","./js/03-utils.js","./js/04-crypto.js","./js/05-state.js","./js/06-appearance.js","./js/07-profile-effects.js","./js/08-sidebar.js","./js/09-chat.js","./js/10-transfer.js","./js/11-network.js","./js/12-dragdrop-images.js","./js/13-modal.js","./js/14-message-actions.js","./js/15-system-media.js","./js/16-settings.js","./js/17-emoji-gif.js","./js/18-titlebar-themes-update.js","./js/19-settings-helpers.js","./js/20-sounds.js","./js/21-conversation-prefs.js","./js/22-layout.js","./js/23-profile-extra.js","./js/24-rich-messages.js","./js/25-mouse-fx.js","./js/26-transitions.js","./js/27-settings-tabs.js","./js/28-outbox.js","./js/29-link-embeds.js","./js/30-chat-scroll.js","./js/31-mini-player.js","./js/32-drawer-reconnect.js","./js/33-extras.js","./js/34-apple-emoji.js","./js/35-account.js","./js/36-games.js","./js/99-init.js","./manifest.webmanifest","./vendor/peerjs.min.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(caches.match(r).then(h => h || fetch(r)));
+});
